@@ -1,0 +1,10 @@
+# Set TF_VAR_subscription_id from az account show before running Terraform.
+resource_group_name = "rg-springboot-dev"
+location            = "centralindia"
+# Optional override if the generated name is unavailable
+# app_name = "my-unique-springboot-app"
+plan_name           = "asp-springboot-dev"
+sku_name            = "B1"
+worker_count        = 1
+java_version        = "17"
+environment         = "dev"
