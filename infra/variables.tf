@@ -14,7 +14,7 @@ variable "location" {
 
 variable "app_name" {
   type    = string
-  default = null
+  default = "app-springboot-dev-demo"
 }
 
 variable "plan_name" {

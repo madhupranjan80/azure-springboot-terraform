@@ -52,8 +52,7 @@ variable assignment in each new session. Terraform uses your Azure CLI login.
 
 By default Terraform creates rg-springboot-dev in Central India, then a paid
 Linux B1 plan named asp-springboot-dev with one worker, then a public Java 17
-web app with HTTPS and a managed identity. The app name includes a stable
-suffix derived from the subscription and resource group.
+web app with HTTPS and a managed identity. The default app name is `app-springboot-dev-demo`. If Azure reports that the name is taken, override `app_name` in `infra/terraform.tfvars` and plan again.
 
 ### Optional configuration overrides
 
