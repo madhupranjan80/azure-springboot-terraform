@@ -13,6 +13,26 @@ http://localhost:8080/api/agent?question=Hello.
 Azure deployment requires an Azure subscription, Terraform 1.6 or newer,
 Azure CLI and permission to create the resources below.
 
+## How Terraform creates Azure resources
+
+**You can deploy without creating `terraform.tfvars`.** The PowerShell
+steps below supply the required subscription ID through
+`TF_VAR_subscription_id`. Terraform uses the project defaults for the
+remaining settings.
+
+| File in `infra/` | Purpose |
+| --- | --- |
+| `main.tf` | Defines the resource group, App Service plan and Linux web app. |
+| `variables.tf` | Declares inputs and their defaults. |
+| `terraform.tfvars.example` | Shows sample overrides. Terraform ignores this file unless explicitly supplied. |
+| `terraform.tfvars` | Optional local overrides loaded automatically and ignored by Git. |
+| `versions.tf` | Sets Terraform and Azure provider requirements and configures the subscription. |
+| `outputs.tf` | Exposes the app URL, resource names and managed identity principal ID. |
+
+`terraform plan` previews changes. **`terraform apply` creates the resources**
+in the selected subscription. You can skip manual resource creation in the
+Azure portal. Upload the Spring Boot JAR after Terraform finishes.
+
 ## Provision Azure from PowerShell
 
 For a fresh subscription deployment, use a new resource group. If Azure CLI
@@ -33,9 +53,19 @@ variable assignment in each new session. Terraform uses your Azure CLI login.
 By default Terraform creates rg-springboot-dev in Central India, then a paid
 Linux B1 plan named asp-springboot-dev with one worker, then a public Java 17
 web app with HTTPS and a managed identity. The app name includes a stable
-suffix derived from the subscription and resource group. To override defaults
-or resolve a name conflict, copy infra/terraform.tfvars.example to
-infra/terraform.tfvars and edit it before planning.
+suffix derived from the subscription and resource group.
+
+### Optional configuration overrides
+
+Skip this step to use the defaults. To customize the region, pricing tier
+or app name, run this once from the project root and edit
+`infra/terraform.tfvars` before planning.
+
+```powershell
+Copy-Item infra/terraform.tfvars.example infra/terraform.tfvars -Confirm
+```
+
+### Preview and apply the infrastructure changes
 
 ```powershell
 terraform -chdir=infra init
